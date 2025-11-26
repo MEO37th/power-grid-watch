@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Stability Data Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interactive Power System Data Analyzer</h1>
+            <p>Real-time visualization of power system parameters with dynamic range controls</p>
+        </header>
+
+        <main>
+            <div class="data-status" id="dataStatus">
+                <div class="loading">Loading Research Data...</div>
+            </div>
+
+            <div class="controls-section" id="controlsSection" style="display: none;">
+                <h2>Parameter Controls</h2>
+                <div class="controls-grid" id="controlsGrid">
+                    <!-- Dynamic controls will be inserted here -->
+                </div>
+                <div class="prediction-panel">
+                    <button id="predictButton" class="predict-button">
+                        <span class="predict-icon">🔮</span>
+                        Predict System Stability
+                    </button>
+                    <div id="predictionResult" class="prediction-result" style="display: none;">
+                        <!-- Prediction results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualizations-section" id="visualizationsSection" style="display: none;">
+                <div class="visualization-tabs">
+                    <button class="tab-button active" data-tab="bus-analysis">Bus Analysis</button>
+                    <button class="tab-button" data-tab="line-analysis">Line Analysis</button>
+                    <button class="tab-button" data-tab="network-view">Network View</button>
+                    <button class="tab-button" data-tab="statistics">Statistics</button>
+                </div>
+
+                <div class="tab-content active" id="bus-analysis">
+                    <h3>Bus Parameter Analysis</h3>
+                    <div class="chart-container">
+                        <canvas id="busChart"></canvas>
+                    </div>
+                    <div class="data-table-container">
+                        <table id="busTable">
+                            <thead id="busTableHead"></thead>
+                            <tbody id="busTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="line-analysis">
+                    <h3>Transmission Line Analysis</h3>
+                    <div class="chart-container">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                    <div class="data-table-container">
+                        <table id="lineTable">
+                            <thead id="lineTableHead"></thead>
+                            <tbody id="lineTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="network-view">
+                    <h3>Power System Network Topology</h3>
+                    <div class="network-container">
+                        <svg id="networkSvg"></svg>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="statistics">
+                    <h3>Statistical Analysis</h3>
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Statistics will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Data sourced from Research_Data | Real-time parameter analysis with surgical precision</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
